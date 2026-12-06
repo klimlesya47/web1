@@ -176,7 +176,7 @@ button, .btn {
 button[type="reset"] { background: #8a94a8; }
 .form-actions { display: flex; justify-content: flex-end; gap: 12px; }
 
-.to-top { /* кнопка "Наверх" закреплена в углу окна */
+.to-top {/* кнопка "Наверх" закреплена в углу окна */
   position: fixed;
   right: 20px;
   bottom: 20px;
@@ -194,13 +194,43 @@ button[type="reset"] { background: #8a94a8; }
   box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
 }
 
-/* ---------- Адаптация нс телефон ---------- */
+/* ---------- Карта ---------- */
+.map-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.map { height: 380px; border-radius: 8px; overflow: hidden; }
+.map-popup { padding: 8px 12px; border-radius: 8px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); white-space: nowrap; }
+
+/* ---------- Чат ---------- */
+.chat-toggle { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 1.6rem; z-index: 300; }
+.chat-toggle ~ .to-top { bottom: 88px; }
+.chat {
+  position: fixed; right: 20px; bottom: 88px; z-index: 300;
+  display: none; flex-direction: column;
+  width: 340px; height: 460px;
+  border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+.chat.open { display: flex; }
+.chat header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: #fff; background: var(--blue); }
+.chat header p { flex: 1; margin: 0; line-height: 1.2; }
+.chat header strong { color: #fff; }
+.chat header img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.chat-messages { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow-y: auto; background: #eef2fb; }
+.msg { max-width: 80%; padding: 8px 12px; border-radius: 12px; font-size: 0.92rem; background: #fff; }
+.msg-me { align-self: flex-end; color: #fff; background: var(--blue); }
+.msg audio { width: 220px; }
+#chat-form { display: flex; gap: 6px; padding: 10px; }
+#chat-form button { width: 40px; padding: 0; }
+.chat-close { background: none; font-size: 1.4rem; }
+.chat-mic.recording { background: var(--red); }
+
+/* ---------- Адаптация: нс телефон ---------- */
 @media (max-width: 768px) {
   .about { flex-direction: column; align-items: center; }
   main h2 ~ ul { columns: 1; }
   .site-header > h1 { font-size: 1.4rem; }
 }
 @media (max-width: 480px) {
+  .chat { left: 8px; right: 8px; width: auto; }
   body { font-size: 15px; }
   .site-header { flex-direction: column; padding: 16px 4%; text-align: center; }
   .main-nav > ul { justify-content: center; }
