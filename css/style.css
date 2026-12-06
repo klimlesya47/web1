@@ -1,0 +1,97 @@
+/* Общие стили сайта «Я — студентка ВШЭ» */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #1d2433;
+  background: #f4f6fb;
+}
+
+/* Шапка */
+.site-header {
+  background: #1b3a8a;
+  color: #fff;
+  padding: 20px 5%;
+  display: flex;         
+  align-items: center;    
+  gap: 16px;             
+}
+.site-header img { width: 60px; height: 60px; border-radius: 50%; }  /* круглый значок без белых углов */
+.site-header h1 { margin: 0; font-size: 1.9rem; }
+
+/* Навигация */
+.main-nav { background: #142c6b; padding: 0 5%; }
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+.main-nav a {
+  display: block;
+  padding: 12px 18px;
+  color: #fff;
+  text-decoration: none;
+}
+.main-nav a:hover { background: #f5b700; color: #142c6b; }
+
+/* Основное содержимое: разделы-карточки */
+main section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+h2 { color: #1b3a8a; margin-top: 0; }
+
+/* Фото */
+figure { margin: 0 0 12px; }
+figure img { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* Выделенный текст */
+.accent { color: #c0392b; font-weight: 600; }
+
+/* Таблица */
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+caption { font-weight: 600; margin-bottom: 8px; text-align: left; }
+th, td { border: 1px solid #cfd6e6; padding: 8px 10px; text-align: left; }
+thead { background: #1b3a8a; color: #fff; }
+tfoot { background: #eef2fb; font-weight: 600; }
+
+/* Кнопки */
+button, .btn {
+  background: #1b3a8a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover { background: #f5b700; color: #142c6b; }
+button[type="reset"] { background: #8a94a8; }
+
+/* Форма */
+fieldset { border: 1px solid #cfd6e6; border-radius: 8px; margin: 0 0 18px; padding: 12px 18px; }
+legend { font-weight: 600; color: #1b3a8a; padding: 0 6px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; margin-bottom: 4px; }
+.inline label { display: inline; margin-right: 14px; }
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="date"], input[type="number"], select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #b9c2d6;
+  border-radius: 6px;
+  font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #f5b700; border-color: #1b3a8a; }
+
+/* Подвал */
+.site-footer {
+  background: #142c6b;
+  color: #cfd8f5;
+  text-align: center;
+  padding: 20px 5%;
+}
+.site-footer a { color: #f5b700; }

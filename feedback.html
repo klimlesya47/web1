@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обратная связь</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка с основным заголовком -->
+  <header class="site-header">
+    <img src="img/hse.png" alt="Логотип НИУ ВШЭ">
+    <h1>Обратная связь</h1>
+  </header>
+
+  <!-- Навигация -->
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="feedback.html">Обратная связь</a></li>
+    </ul>
+  </nav>
+
+  <!-- Основное содержимое -->
+  <main class="content">
+
+    <section>
+      <h2>Напишите мне</h2>
+      <p>
+        Есть вопрос, предложение или идея для проекта? Заполните форму -
+        я отвечу в течение <strong>двух дней</strong>.<br>
+        Поля, отмеченные <span class="accent">*</span>, обязательны.
+      </p>
+
+      <!-- Форма отправляется методом GET на страницу thanks.html -->
+      <form action="thanks.html" method="get">
+
+        <fieldset>
+          <legend>Контактные данные</legend>
+
+          <div class="field">
+            <label for="name">Имя <span class="accent">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Электронная почта <span class="accent">*</span></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 900 123-45-67">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>О вас</legend>
+
+          <!-- Группа кнопок -->
+          <fieldset class="field inline">
+            <legend>Кто вы?</legend>
+            <input type="radio" id="role-student" name="role" value="student" checked>
+            <label for="role-student">Студент</label>
+            <input type="radio" id="role-teacher" name="role" value="teacher">
+            <label for="role-teacher">Преподаватель</label>
+            <input type="radio" id="role-other" name="role" value="other">
+            <label for="role-other">Другое</label>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>Сообщение</legend>
+
+          <div class="field">
+            <label for="topic">Тема <span class="accent">*</span></label>
+            <select id="topic" name="topic" required>
+              <option value="">— выберите —</option>
+              <option value="question">Вопрос об учёбе</option>
+              <option value="project">Совместный проект</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Текст сообщения <span class="accent">*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Напишите ваше сообщение…" required></textarea>
+          </div>
+
+          <div class="field inline">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">Согласен(на) на обработку персональных данных <span class="accent">*</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit">Отправить</button>
+        <button type="reset">Очистить</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <p>
+      <a href="mailto:ovklimenko@edu.hse.ru">ovklimenko@edu.hse.ru</a> ·
+      <a href="https://t.me/lesya1222" target="_blank" rel="noopener">Telegram</a>
+    </p>
+    <p>&copy; 2026 Олеся Клименко</p>
+  </footer>
+
+</body>
+</html>
