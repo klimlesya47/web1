@@ -1,97 +1,212 @@
-/* Общие стили сайта «Я — студентка ВШЭ» */
-* { box-sizing: border-box; }
+/* ===== Стили ===== */
 
+/* Цвета сайта (псевдокласс :root) */
+:root {
+  --blue: #1b3a8a;
+  --dark: #142c6b;
+  --yellow: #f5b700;
+  --red: #c0392b;
+  --line: #cfd6e6;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* ---------- Текст и фон страницы ---------- */
 body {
   margin: 0;
   font-family: "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
   color: #1d2433;
   background: #f4f6fb;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
+h2 { color: var(--blue); margin-top: 0; font-size: 1.5rem; letter-spacing: 0.3px; }
+h2 + p { margin-top: 0; }
+strong { color: var(--dark); }
+em { color: #555e73; }
+.accent { color: var(--red) !important; font-weight: 600; }   /* !important сильнее inline-стиля */
+::selection { background: var(--yellow); color: var(--dark); }
 
-/* Шапка */
-.site-header {
-  background: #1b3a8a;
-  color: #fff;
-  padding: 20px 5%;
-  display: flex;         
-  align-items: center;    
-  gap: 16px;             
-}
-.site-header img { width: 60px; height: 60px; border-radius: 50%; }  /* круглый значок без белых углов */
-.site-header h1 { margin: 0; font-size: 1.9rem; }
-
-/* Навигация */
-.main-nav { background: #142c6b; padding: 0 5%; }
-.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
-.main-nav a {
-  display: block;
-  padding: 12px 18px;
-  color: #fff;
-  text-decoration: none;
-}
-.main-nav a:hover { background: #f5b700; color: #142c6b; }
-
-/* Основное содержимое: разделы-карточки */
-main section {
-  background: #fff;
-  border-radius: 10px;
-  padding: 20px 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.08);
-}
-h2 { color: #1b3a8a; margin-top: 0; }
-
-/* Фото */
-figure { margin: 0 0 12px; }
-figure img { max-width: 100%; height: auto; border-radius: 8px; }
-
-/* Выделенный текст */
-.accent { color: #c0392b; font-weight: 600; }
-
-/* Таблица */
-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-caption { font-weight: 600; margin-bottom: 8px; text-align: left; }
-th, td { border: 1px solid #cfd6e6; padding: 8px 10px; text-align: left; }
-thead { background: #1b3a8a; color: #fff; }
-tfoot { background: #eef2fb; font-weight: 600; }
-
-/* Кнопки */
-button, .btn {
-  background: #1b3a8a;
-  color: #fff;
+hr {
+  width: 60%;
+  height: 3px;
+  margin: 8px auto 28px;
   border: none;
-  border-radius: 6px;
-  padding: 10px 20px;
-  font-size: 1rem;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
+  background: linear-gradient(to right, transparent, var(--yellow), transparent);
 }
-button:hover, .btn:hover { background: #f5b700; color: #142c6b; }
-button[type="reset"] { background: #8a94a8; }
 
-/* Форма */
-fieldset { border: 1px solid #cfd6e6; border-radius: 8px; margin: 0 0 18px; padding: 12px 18px; }
-legend { font-weight: 600; color: #1b3a8a; padding: 0 6px; }
+/* ---------- Шапка, меню, подвал ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 5%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), #2d56c2);
+}
+.site-header img { width: 60px; height: 60px; border-radius: 50%; }
+.site-header > h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+}
+
+.main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 5%;
+  background: var(--dark);
+}
+.main-nav > ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.main-nav a { display: block; padding: 12px 18px; color: #fff; font-weight: 600; text-decoration: none; }
+
+.site-footer { padding: 20px 5%; text-align: center; font-size: 0.95rem; color: #cfd8f5; background: var(--dark); }
+.site-footer p { margin: 4px 0; }
+.site-footer a { color: var(--yellow); }
+.site-footer a[href^="mailto:"]::before { content: "✉ "; }
+.site-footer a[href^="https://t.me"]::before { content: "➤ "; }
+a[target="_blank"]::after { content: " ↗"; font-size: 0.85em; }
+
+/* ---------- Карточки ---------- */
+main.content { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+main section, main article {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+/* жёлтая полоска перед заголовком */
+main h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1.1em;
+  margin-right: 10px;
+  vertical-align: -3px;
+  border-radius: 3px;
+  background: var(--yellow);
+}
+
+/* "Обо мне": фото и текст в ряд, значок поверх фото */
+.about { display: flex; align-items: flex-start; gap: 24px; }
+.about > p { flex: 1; margin: 0; }
+figure { margin: 0 0 12px; }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+.photo { position: relative; }
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dark);
+  background: var(--yellow);
+}
+
+/* ---------- Списки ---------- */
+main h2 ~ ul { list-style-type: square; padding-left: 22px; columns: 2; column-gap: 32px; }
+li::marker { color: var(--yellow); }
+#projects ol { list-style-type: decimal-leading-zero; padding-left: 36px; }
+#projects li { margin-bottom: 10px; padding-left: 6px; }
+#projects li::marker { color: var(--blue); font-weight: 700; }
+
+/* ---------- ВКР ---------- */
+#vkr { border-left: 6px solid var(--blue); background: linear-gradient(to right, #eef2fb, #fff); }
+#vkr q { display: block; margin-top: 8px; font-size: 1.1rem; font-weight: 600; font-style: italic; color: var(--blue); }
+
+/* ---------- Таблица ---------- */
+summary { cursor: pointer; padding: 8px 0; font-weight: 600; color: var(--blue); }
+table { width: 100%; margin: 12px 0; border-collapse: collapse; font-size: 0.95rem; }
+caption { margin-bottom: 8px; text-align: left; font-weight: 600; }
+th, td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; }
+thead { color: #fff; background: var(--blue); }
+th[scope="rowgroup"] { text-align: center; color: var(--dark); background: #dfe6f7; }
+tbody tr:nth-child(even) { background: #f7f9fd; }
+tbody tr:hover td { background: #fff6d6; }
+td:last-child { text-align: center; font-weight: 600; }
+tfoot { font-weight: 600; background: #eef2fb; }
+
+address { margin-bottom: 12px; font-style: normal; }
+iframe { display: block; border-radius: 8px; }
+
+/* ---------- Форма ---------- */
+fieldset { margin: 0 0 18px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 8px; }
+fieldset fieldset { margin: 0; border-style: dashed; }
+legend { padding: 0 6px; font-weight: 600; color: var(--blue); }
 .field { margin-bottom: 12px; }
 .field label { display: block; margin-bottom: 4px; }
 .inline label { display: inline; margin-right: 14px; }
-input[type="text"], input[type="email"], input[type="tel"],
-input[type="date"], input[type="number"], select, textarea {
+.option { display: inline-block; white-space: nowrap; }
+input[type="text"], input[type="email"], input[type="tel"], select, textarea {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid #b9c2d6;
   border-radius: 6px;
   font: inherit;
+  background: #fbfcff;
 }
-input:focus, select:focus, textarea:focus { outline: 2px solid #f5b700; border-color: #1b3a8a; }
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); border-color: var(--blue); }
+input[type="radio"]:checked + label { font-weight: 700; color: var(--blue); }
 
-/* Подвал */
-.site-footer {
-  background: #142c6b;
-  color: #cfd8f5;
-  text-align: center;
-  padding: 20px 5%;
+/* ---------- Кнопки ---------- */
+button, .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #fff;
+  text-decoration: none;
+  background: var(--blue);
+  cursor: pointer;
 }
-.site-footer a { color: #f5b700; }
+/* наведение для меню, кнопоки "Наверх" */
+.main-nav a:hover, button:hover, .btn:hover, .to-top:hover { color: var(--dark); background: var(--yellow); }
+button[type="reset"] { background: #8a94a8; }
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; }
+
+.to-top { /* кнопка "Наверх" закреплена в углу окна */
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  color: #fff;
+  text-decoration: none;
+  background: var(--blue);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+
+/* ---------- Адаптация нс телефон ---------- */
+@media (max-width: 768px) {
+  .about { flex-direction: column; align-items: center; }
+  main h2 ~ ul { columns: 1; }
+  .site-header > h1 { font-size: 1.4rem; }
+}
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  .site-header { flex-direction: column; padding: 16px 4%; text-align: center; }
+  .main-nav > ul { justify-content: center; }
+  .main-nav a { padding: 10px 12px; }
+  main section, main article { padding: 16px; }
+  th, td { padding: 6px; font-size: 0.85rem; }
+  .form-actions { flex-direction: column-reverse; }
+  .form-actions button { width: 100%; }
+}

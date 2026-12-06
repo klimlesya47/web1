@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Обратная связь</title>
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Стили -->
+  <style>
+    /* форма в ограниченную ширину и по центру */
+    #feedback-form { max-width: 640px; margin: 0 auto; }
+    /* звёздочка обязательного поля чуть крупнее */
+    label .accent { font-size: 1.1em; }
+    /* подсказка в поле псевдоэлемент */
+    #feedback-form ::placeholder { color: #9aa3b5; font-style: italic; }
+  </style>
 </head>
 <body>
 
@@ -34,7 +44,7 @@
       </p>
 
       <!-- Форма отправляется методом GET на страницу thanks.html -->
-      <form action="thanks.html" method="get">
+      <form id="feedback-form" action="thanks.html" method="get">
 
         <fieldset>
           <legend>Контактные данные</legend>
@@ -58,15 +68,21 @@
         <fieldset>
           <legend>О вас</legend>
 
-          <!-- Группа кнопок -->
+          <!-- Группа радиокнопок со своим заголовком -->
           <fieldset class="field inline">
             <legend>Кто вы?</legend>
-            <input type="radio" id="role-student" name="role" value="student" checked>
-            <label for="role-student">Студент</label>
-            <input type="radio" id="role-teacher" name="role" value="teacher">
-            <label for="role-teacher">Преподаватель</label>
-            <input type="radio" id="role-other" name="role" value="other">
-            <label for="role-other">Другое</label>
+            <span class="option">
+              <input type="radio" id="role-student" name="role" value="student" checked>
+              <label for="role-student">Студент</label>
+            </span>
+            <span class="option">
+              <input type="radio" id="role-teacher" name="role" value="teacher">
+              <label for="role-teacher">Преподаватель</label>
+            </span>
+            <span class="option">
+              <input type="radio" id="role-other" name="role" value="other">
+              <label for="role-other">Другое</label>
+            </span>
           </fieldset>
         </fieldset>
 
@@ -94,8 +110,10 @@
           </div>
         </fieldset>
 
-        <button type="submit">Отправить</button>
-        <button type="reset">Очистить</button>
+        <div class="form-actions">
+          <button type="reset">Очистить</button>
+          <button type="submit" style="font-weight: 700; padding: 10px 28px;">Отправить</button>
+        </div>
       </form>
     </section>
 

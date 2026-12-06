@@ -5,11 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Я - студент ВШЭ</title>
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Стили, нужные только главной странице -->
+  <style>
+    /* номера проектов синим */
+    #projects b { color: #1b3a8a; }
+    /* подчёркивание имени волнистой линией */
+    #about strong { text-decoration: underline wavy #f5b700; }
+    /* средний балл в подвале таблицы */
+    #grades tfoot td:last-child { color: #c0392b; font-size: 1.1rem; }
+  </style>
 </head>
 <body>
 
   <!-- Шапка с основным заголовком -->
-  <header class="site-header">
+  <header class="site-header" id="top">
     <img src="img/hse.png" alt="Логотип НИУ ВШЭ">
     <h1>Я - студент ВШЭ</h1>
   </header>
@@ -25,17 +35,21 @@
   <!-- Основное содержимое -->
   <main class="content">
 
-      <section>
+      <section id="about">
         <h2>Обо мне</h2>
-        <figure class="photo">
-          <img src="img/i_am.png" alt="Олеся Клименко" width="300">
-        </figure>
-        <p>
+        <div class="about">
+          <figure class="photo">
+            <img src="img/i_am.png" alt="Олеся Клименко" width="300">
+            <span class="badge">4 курс</span>
+          </figure>
+          <p>
           Привет! Меня зовут <strong>Олеся Клименко</strong>, я учусь на <em>четвёртом курсе</em>
           бакалавриата в <b>Высшей школе экономики</b>.<br>
           Мой факультет - Московский институт электроники и математики им. А. Н. Тихонова (МИЭМ),
-          программа - <span class="accent">«Прикладная математика»</span>.
-        </p>
+          <!-- inline-стиль задаёт синий цвет, но .accent с !important оставит его красным -->
+          программа - <span class="accent" style="color: blue;">«Прикладная математика»</span>.
+          </p>
+        </div>
       </section>
 
       <hr>
@@ -59,19 +73,18 @@
 
       <hr>
 
-      <!-- Отдельный самостоятельный блок о выпускной работе -->
-      <article>
+      <article id="vkr">
         <h2>Моя ВКР</h2>
         <p>
           Тема выпускной квалификационной работы:
           <q>Совершенствование деятельности склада организации бизнеса на основе
-          инновационных технологических решений</q>.
+          инновационных технологических решений</q>
         </p>
       </article>
 
       <hr>
 
-      <section>
+      <section id="projects">
         <h2>Мои проекты</h2>
         <ol>
           <li>
@@ -91,9 +104,9 @@
 
       <hr>
 
-      <section>
+      <section id="grades">
         <h2>Мои оценки</h2>
-        <p>По данным электронной зачётной книжки.</p>
+        <p style="color: #6b7489; font-size: 0.9rem; font-style: italic;">По данным электронной зачётной книжки.</p>
         <details>
           <summary>Показать таблицу оценок</summary>
           <table>
@@ -199,6 +212,9 @@
       </section>
 
   </main>
+
+  <!-- Кнопка "Наверх" -->
+  <a href="#top" class="to-top" title="Наверх">↑</a>
 
   <!-- Подвал -->
   <footer class="site-footer">
